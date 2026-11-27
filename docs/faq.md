@@ -22,5 +22,5 @@ Yes. The installer and upgrades can run on a closed network, and offline licence
 Any provider with Ubuntu 24.04 servers. One-click images for cloud marketplaces are on the way.
 
 **Where do I get help?**
-[Discussions](https://github.com/creekx-io/creekx/discussions) for questions, issues for bugs, and
+[Discussions](https://github.com/creekx-io/creekx-live-streaming-server/discussions) for questions, issues for bugs, and
 hello@creekx.io for Pro and Business customers.

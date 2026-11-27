@@ -1,10 +1,10 @@
 blank_issues_enabled: false
 contact_links:
   - name: Question or idea
-    url: https://github.com/creekx-io/creekx/discussions
+    url: https://github.com/creekx-io/creekx-live-streaming-server/discussions
     about: Ask and discuss here.
   - name: Security report
-    url: https://github.com/creekx-io/creekx/blob/main/SECURITY.md
+    url: https://github.com/creekx-io/creekx-live-streaming-server/blob/main/SECURITY.md
     about: Please report security problems privately.
   - name: Pro and Business support
     url: https://creekx.io/contact/

@@ -19,7 +19,7 @@
   <a href="https://creekx.io/docs/">Docs</a> ·
   <a href="https://creekx.io/docs/api/">API</a> ·
   <a href="https://creekx.io/pricing/">Pricing</a> ·
-  <a href="https://github.com/creekx-io/creekx/discussions">Community</a>
+  <a href="https://github.com/creekx-io/creekx-live-streaming-server/discussions">Community</a>
 </p>
 
 <p align="center">
@@ -109,8 +109,8 @@ and receive signed webhooks. Full reference: [API docs](https://creekx.io/docs/a
 
 ## Get help
 
-- Questions and ideas: [Discussions](https://github.com/creekx-io/creekx/discussions)
-- Bugs: [open an issue](https://github.com/creekx-io/creekx/issues/new/choose)
+- Questions and ideas: [Discussions](https://github.com/creekx-io/creekx-live-streaming-server/discussions)
+- Bugs: [open an issue](https://github.com/creekx-io/creekx-live-streaming-server/issues/new/choose)
 - Security reports: see [SECURITY.md](SECURITY.md)
 - Pro and Business support: hello@creekx.io
 
