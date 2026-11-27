@@ -1,0 +1,29 @@
+name: Bug report
+description: Something in creekX does not work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: creekX version
+      description: From `sudo creekx status`
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Server
+      description: Ubuntu version, cloud provider, memory
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: The relevant lines from `sudo creekx logs`. Remove keys, passwords and addresses first.
+      render: text
