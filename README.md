@@ -28,7 +28,15 @@
 
 ## Install in one line
 
-On a fresh **Ubuntu 24.04** server (4 GB memory or more; 8 GB recommended):
+On a fresh **Ubuntu 24.04** server (4 GB memory or more; 8 GB recommended).
+
+**creekX Lite**, free forever:
+
+```bash
+curl -fsSL https://creekx.io/get-lite.sh | sudo bash
+```
+
+**creekX Pro**, with a 14-day trial of every feature:
 
 ```bash
 curl -fsSL https://creekx.io/get.sh | sudo bash
@@ -81,12 +89,18 @@ Your numbers depend on your server, network and settings.
 
 ## Editions
 
-| | creekX Lite | creekX Pro | creekX Business |
-|---|---|---|---|
-| Price | Free forever *(coming soon)* | USD 99 per server per month | Contact us |
-| For | Trying it, small events, developers | Running a video business | Many sites, cameras and AI, offline |
-| Trial | | 14 days with every Pro feature | On request |
+| | creekX Lite | creekX Pro |
+|---|---|---|
+| Price | Free forever | USD 99 per server per month |
+| Real-time WebRTC, LL-HLS, HLS, RTMP, SRT, browser go-live | Yes | Yes |
+| Recording and replay, API, webhooks, web SDK, console | Yes | Yes |
+| Watch pages | "Powered by creekX" | Your own branding |
+| Several qualities, protected viewing, team and sign-on | | Yes |
+| 24/7 channels, video library, captions, rooms | | Yes |
+| IP cameras and camera AI | | Add-on |
+| Support | Community (Discussions) | Email |
 
+Upgrade a Lite server to Pro at any time by adding a licence; nothing is reinstalled.
 See the full comparison on the [editions page](docs/editions.md) and [pricing](https://creekx.io/pricing/).
 
 ## For developers
@@ -112,7 +126,7 @@ and receive signed webhooks. Full reference: [API docs](https://creekx.io/docs/a
 - Questions and ideas: [Discussions](https://github.com/creekx-io/creekx-live-streaming-server/discussions)
 - Bugs: [open an issue](https://github.com/creekx-io/creekx-live-streaming-server/issues/new/choose)
 - Security reports: see [SECURITY.md](SECURITY.md)
-- Pro and Business support: hello@creekx.io
+- Pro support: hello@creekx.io
 
 ## Licence
 

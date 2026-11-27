@@ -1,27 +1,29 @@
 # creekX editions
 
-**creekX Lite** is free forever *(coming soon)*. **creekX Pro** is for running a video business,
-with a 14-day trial that includes every Pro feature. **creekX Business** is for many sites,
-cameras and AI, and closed networks. Exact contents may change before Lite is released; prices are
-on [creekx.io/pricing](https://creekx.io/pricing/).
+Two editions of the same server. **creekX Lite** is free forever. **creekX Pro** adds what you need
+to run a video business, with a 14-day trial of every Pro feature. Prices are on
+[creekx.io/pricing](https://creekx.io/pricing/). No edition charges per viewer, per minute or per
+gigabyte.
 
-| Feature | Lite | Pro | Business |
-|---|---|---|---|
-| Send in by RTMP (OBS, encoders) and from the browser | Yes | Yes | Yes |
-| Send in by SRT (encrypted), RTSP and IP cameras | | Yes | Yes |
-| Watch by HLS | Yes | Yes | Yes |
-| Watch in real time by WebRTC, and LL-HLS | | Yes | Yes |
-| Several qualities for slow connections | | Yes | Yes |
-| Record lives, play recordings | Yes | Yes | Yes |
-| Restream to other platforms | 1 platform | Many | Many |
-| Expiring links, play tokens, approvals, viewer blocks | | Yes | Yes |
-| REST API, webhooks, web SDK | Yes | Yes | Yes |
-| 24/7 channels, video library, captions, rooms | | Yes | Yes |
-| Team members, roles, single sign-on | Owner only | Yes | Yes |
-| IP cameras portal and camera AI | | Add-on | Included |
-| Many servers and edge servers | | | Yes |
-| Offline install and licence | | | Yes |
-| Support | Community | Email | Named contact and SLA |
-| Price | Free | USD 99 per server per month | Contact us |
+| Feature | Lite | Pro |
+|---|---|---|
+| Send in: RTMP (OBS, encoders), SRT, WebRTC from the browser | Yes | Yes |
+| Watch: real-time WebRTC (under a second), LL-HLS, HLS | Yes | Yes |
+| Record lives, replay and rewind | Yes | Yes |
+| REST API, webhooks, web SDK | Yes | Yes |
+| Console: streams, health, logs | Yes | Yes |
+| Watch pages | "Powered by creekX" | Your own branding |
+| Several qualities for slow connections | | Yes |
+| Restream to other platforms | 1 platform | Many |
+| Protected viewing: play tokens, approvals, viewer blocks, allowed networks | | Yes |
+| Team members, roles, single sign-on | Owner only | Yes |
+| 24/7 channels, video library, captions, rooms | | Yes |
+| IP cameras (ONVIF, RTSP) and camera AI | | Add-on |
+| Support | Community (Discussions) | Email |
 
-No edition charges per viewer, per minute or per gigabyte.
+Install Lite: `curl -fsSL https://creekx.io/get-lite.sh | sudo bash`
+
+Install Pro (14-day trial): `curl -fsSL https://creekx.io/get.sh | sudo bash`
+
+A Lite server becomes Pro when you add a licence under More, Licence. If a licence lapses, the
+server goes back to Lite; nothing you made is deleted.

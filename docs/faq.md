@@ -16,11 +16,11 @@ In our tests WebRTC was 0.49 seconds median and LL-HLS about 1.25 seconds, on a 
 HLS is typically several seconds. Real networks add their own delay.
 
 **Can it run without internet?**
-Yes. The installer and upgrades can run on a closed network, and offline licences come with the Business edition.
+Yes. The installer and upgrades can run on a closed network, and offline licences are available for Pro.
 
 **Which cloud providers work?**
 Any provider with Ubuntu 24.04 servers. One-click images for cloud marketplaces are on the way.
 
 **Where do I get help?**
 [Discussions](https://github.com/creekx-io/creekx-live-streaming-server/discussions) for questions, issues for bugs, and
-hello@creekx.io for Pro and Business customers.
+hello@creekx.io for Pro customers.
