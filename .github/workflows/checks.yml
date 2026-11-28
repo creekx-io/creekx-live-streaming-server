@@ -14,6 +14,9 @@ jobs:
         with:
           fetch-depth: 0
       - run: bash scripts/check-public.sh
+        env:
+          FORBIDDEN_WORDS: ${{ secrets.FORBIDDEN_WORDS }}
+          FORK_PULL_REQUEST: ${{ github.event.pull_request.head.repo.fork }}
   links:
     runs-on: ubuntu-24.04
     steps:
