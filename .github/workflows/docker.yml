@@ -1,0 +1,59 @@
+name: docker
+# Builds the creekX Lite container image and publishes it as ghcr.io/creekx-io/creekx-lite.
+on:
+  push:
+    branches: [main]
+    paths: ['docker/**', '.github/workflows/docker.yml']
+  pull_request:
+    paths: ['docker/**', '.github/workflows/docker.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version
+        id: v
+        run: echo "lite=$(sed -n 's/^ARG CREEKX_LITE_VERSION=//p' docker/Dockerfile)" >>"$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - name: Build
+        uses: docker/build-push-action@v6
+        with:
+          context: docker
+          load: true
+          tags: creekx-lite:check
+      - name: Start it and sign in
+        run: |
+          docker run -d --name creekx -p 8080:80 -p 1935:1935 creekx-lite:check
+          for i in $(seq 60); do sleep 3; docker logs creekx 2>&1 | grep -q 'is running' && break; done
+          docker logs creekx 2>&1 | grep '^\[creekx\]' | grep -v 'password'
+          password="$(docker logs creekx 2>&1 | sed -n 's/.*First sign-in password[^:]*: //p')"
+          curl -fsS -o /dev/null http://localhost:8080/
+          curl -fsS -H 'Origin: http://localhost:8080' -H 'Content-Type: application/json' \
+            -d "{\"email\":\"owner@creekx.local\",\"password\":\"$password\"}" http://localhost:8080/v1/auth/login
+          docker stop creekx
+      - name: Sign in to the registry
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish
+        if: github.event_name != 'pull_request'
+        uses: docker/build-push-action@v6
+        with:
+          context: docker
+          push: true
+          tags: |
+            ghcr.io/creekx-io/creekx-lite:latest
+            ghcr.io/creekx-io/creekx-lite:${{ steps.v.outputs.lite }}
+          labels: |
+            org.opencontainers.image.title=creekX Lite
+            org.opencontainers.image.description=Self-hosted live video: RTMP, SRT and browser in; WebRTC, LL-HLS and HLS out. Free forever.
+            org.opencontainers.image.source=https://github.com/creekx-io/creekx-live-streaming-server
+            org.opencontainers.image.url=https://creekx.io
+            org.opencontainers.image.version=${{ steps.v.outputs.lite }}

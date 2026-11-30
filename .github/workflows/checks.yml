@@ -23,5 +23,5 @@ jobs:
       - uses: actions/checkout@v4
       - uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --exclude 'live\.example\.com' --exclude 'github\.com/creekx-io' --exclude 'npmjs\.com' './**/*.md'
+          args: --no-progress --exclude 'live\.example\.com' --exclude-loopback --exclude-private --exclude 'github\.com/creekx-io' --exclude 'npmjs\.com' './**/*.md'
           fail: true

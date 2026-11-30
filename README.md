@@ -46,6 +46,22 @@ It installs creekX with https, the database and everything it needs, then prints
 your admin console. Add your domain later with `sudo creekx domain`.
 More options: [install guide](docs/install.md).
 
+**Try it on your laptop** with Docker (Windows, macOS or Linux), creekX Lite in one container:
+
+```bash
+docker run -d --name creekx -p 8080:80 -p 1935:1935 -p 8189:8189/udp -p 8189:8189/tcp \
+  -v creekx:/var/lib/creekx ghcr.io/creekx-io/creekx-lite
+docker logs creekx     # the address and your first sign-in password
+```
+
+Open <http://localhost:8080>. Details and settings: [creekX in Docker](docs/docker.md).
+
+## How it works
+
+<p align="center">
+  <img alt="Encoders, browsers and IP cameras send to one creekX server: a web server, the live server, creekX itself, FFmpeg and PostgreSQL. Viewers watch over WebRTC, LL-HLS or HLS; creekX restreams to platforms and serves your apps through its API, webhooks and SDKs." src="assets/architecture.svg" width="900">
+</p>
+
 ## Your first stream in five minutes
 
 1. Open the console and choose **New stream**.

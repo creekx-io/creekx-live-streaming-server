@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>How creekX works: senders, one creekX server, viewers and your apps</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5b6472"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .lane { fill: #f4f6f8; stroke: #d6dbe1; }
+      .srv { fill: #f3fbe8; stroke: #6ea82e; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #c4cbd3; }
+      .db { fill: #ffffff; stroke: #c4cbd3; }
+      .h { font-size: 15px; font-weight: 600; fill: #1b1f24; }
+      .t { font-size: 13px; font-weight: 600; fill: #1b1f24; }
+      .s { font-size: 11.5px; fill: #57606a; }
+      .p { font-size: 11px; fill: #3b6d0c; font-weight: 600; }
+      .line { stroke: #5b6472; stroke-width: 1.4; fill: none; marker-end: url(#a); }
+      .dash { stroke: #8c959f; stroke-width: 1.2; fill: none; stroke-dasharray: 4 4; marker-end: url(#a); }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="960" height="470" rx="12"/>
+
+  <!-- Senders -->
+  <text class="h" x="24" y="34">Send in</text>
+  <rect class="box" x="24" y="50" width="200" height="58" rx="8"/>
+  <text class="t" x="38" y="73">OBS, apps, encoders</text>
+  <text class="p" x="38" y="93">RTMP · SRT</text>
+  <rect class="box" x="24" y="120" width="200" height="58" rx="8"/>
+  <text class="t" x="38" y="143">A browser</text>
+  <text class="p" x="38" y="163">WebRTC (WHIP)</text>
+  <rect class="box" x="24" y="190" width="200" height="58" rx="8"/>
+  <text class="t" x="38" y="213">IP cameras</text>
+  <text class="p" x="38" y="233">RTSP · ONVIF discovery</text>
+
+  <!-- creekX server -->
+  <rect class="srv" x="272" y="20" width="416" height="372" rx="12"/>
+  <text class="h" x="292" y="46">One creekX server (yours)</text>
+  <text class="s" x="292" y="64">Ubuntu 24.04, or the Docker image. Nothing leaves it unless you send it.</text>
+
+  <rect class="box" x="292" y="80" width="376" height="52" rx="8"/>
+  <text class="t" x="306" y="102">Web server</text>
+  <text class="s" x="306" y="120">https, console, watch pages, embeds</text>
+
+  <rect class="box" x="292" y="144" width="182" height="96" rx="8"/>
+  <text class="t" x="306" y="166">Live server</text>
+  <text class="s" x="306" y="185">takes every protocol in,</text>
+  <text class="s" x="306" y="201">serves WebRTC, LL-HLS</text>
+  <text class="s" x="306" y="217">and HLS out</text>
+
+  <rect class="box" x="486" y="144" width="182" height="96" rx="8"/>
+  <text class="t" x="500" y="166">creekX</text>
+  <text class="s" x="500" y="185">streams, keys, access,</text>
+  <text class="s" x="500" y="201">health, API, webhooks,</text>
+  <text class="s" x="500" y="217">schedules</text>
+
+  <rect class="db" x="292" y="252" width="182" height="62" rx="8"/>
+  <text class="t" x="306" y="274">PostgreSQL</text>
+  <text class="s" x="306" y="293">settings and history,</text>
+  <text class="s" x="306" y="307">each workspace kept apart</text>
+
+  <rect class="box" x="486" y="252" width="182" height="62" rx="8"/>
+  <text class="t" x="500" y="274">FFmpeg</text>
+  <text class="s" x="500" y="293">convert, record, restream,</text>
+  <text class="s" x="500" y="307">24/7 channels</text>
+
+  <rect class="box" x="292" y="326" width="376" height="50" rx="8"/>
+  <text class="t" x="306" y="347">Recordings and video library</text>
+  <text class="s" x="306" y="365">on the server's disk, or your S3-compatible storage</text>
+
+  <!-- Viewers and apps -->
+  <text class="h" x="736" y="34">Watch and build</text>
+  <rect class="box" x="736" y="50" width="200" height="58" rx="8"/>
+  <text class="t" x="750" y="73">Viewers</text>
+  <text class="p" x="750" y="93">WebRTC · LL-HLS · HLS</text>
+  <rect class="box" x="736" y="120" width="200" height="58" rx="8"/>
+  <text class="t" x="750" y="143">Platforms</text>
+  <text class="s" x="750" y="163">YouTube, Facebook, Twitch</text>
+  <rect class="box" x="736" y="190" width="200" height="58" rx="8"/>
+  <text class="t" x="750" y="213">Your apps</text>
+  <text class="s" x="750" y="233">REST API, webhooks, SDKs</text>
+
+  <!-- arrows -->
+  <path class="line" d="M224 79 C 255 79, 260 180, 290 186"/>
+  <path class="line" d="M224 149 C 255 149, 262 105, 290 104"/>
+  <path class="line" d="M224 219 C 255 219, 262 200, 290 200"/>
+  <path class="line" d="M670 104 C 705 104, 705 79, 734 79"/>
+  <path class="line" d="M670 280 C 710 280, 705 149, 734 149"/>
+  <path class="line" d="M670 196 C 705 196, 705 219, 734 219"/>
+  <path class="dash" d="M474 192 L 484 192"/>
+  <path class="dash" d="M520 240 C 500 246, 440 244, 430 250"/>
+  <path class="dash" d="M577 240 L 577 250"/>
+
+  <text class="s" x="24" y="420">Arrows show where video goes. Encoders and viewers reach the server directly; creekX tells the</text>
+  <text class="s" x="24" y="438">live server who may send and watch, and FFmpeg does the converting, recording and restreaming.</text>
+  <text class="s" x="24" y="456">One server runs it all: every part above installs together, by one command or one container.</text>
+</svg>
