@@ -84,7 +84,7 @@ Step by step with pictures: [first stream from OBS](docs/first-stream-obs.md).
 | **Build** | REST API (OpenAPI 3.1), signed webhooks, SDKs for the web, TypeScript and Python |
 | **Run** | One-line install and upgrade, backups, honest server health, works fully offline |
 
-## Measured, not promised
+## Measured
 
 From our own tests, published with their conditions on [creekx.io](https://creekx.io):
 
