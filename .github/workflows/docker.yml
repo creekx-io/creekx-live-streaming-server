@@ -25,6 +25,7 @@ jobs:
           context: docker
           load: true
           tags: creekx-lite:check
+          build-args: UBUNTU_MIRROR=http://azure.archive.ubuntu.com/ubuntu
       - name: Start it and sign in
         run: |
           docker run -d --name creekx -p 8080:80 -p 1935:1935 creekx-lite:check
@@ -50,6 +51,7 @@ jobs:
         with:
           context: docker
           push: true
+          build-args: UBUNTU_MIRROR=http://azure.archive.ubuntu.com/ubuntu
           tags: |
             ghcr.io/creekx-io/creekx-lite:latest
             ghcr.io/creekx-io/creekx-lite:${{ steps.v.outputs.lite }}

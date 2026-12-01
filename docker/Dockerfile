@@ -14,11 +14,19 @@ ARG CREEKX_LITE_VERSION=2026.11.27-c4005692
 ARG CREEKX_LITE_URL=https://creekx.io/download/lite/creekx-lite-linux-x64.tar.gz
 ARG CREEKX_LITE_SHA256=82e137414c6bb9506b313777ce4cb01d07962c52492c31626eb24371aa3de914
 
+# Another official Ubuntu mirror, when the default one is slow or unreachable from where you
+# build, e.g. --build-arg UBUNTU_MIRROR=http://azure.archive.ubuntu.com/ubuntu
+ARG UBUNTU_MIRROR=
+
 ENV DEBIAN_FRONTEND=noninteractive \
     LANG=C.UTF-8
 
-RUN apt-get update -qq \
- && apt-get install -y -qq --no-install-recommends \
+RUN if [ -n "$UBUNTU_MIRROR" ]; then \
+      sed -i "s#http://archive.ubuntu.com/ubuntu#$UBUNTU_MIRROR#; s#http://security.ubuntu.com/ubuntu#$UBUNTU_MIRROR#" \
+        /etc/apt/sources.list.d/ubuntu.sources; \
+    fi \
+ && apt-get -o Acquire::Retries=3 update -qq \
+ && apt-get -o Acquire::Retries=3 install -y -qq --no-install-recommends \
       postgresql caddy socat curl ca-certificates xz-utils tar fonts-dejavu-core \
  && rm -rf /var/lib/apt/lists/* \
  && rm -rf /etc/postgresql/*/main /var/lib/postgresql/*/main
