@@ -31,7 +31,9 @@ if [ -n "$words" ]; then
   fi
 fi
 if git rev-parse --verify -q HEAD >/dev/null &&
-  git log --format='%ae%n%ce' | grep -vx 'hello@creekx.io' | grep -q .; then
+  # The committer may also be GitHub itself, for an edit made on github.com by that author.
+  { git log --format='%ae'; git log --format='%ce' | grep -vx 'noreply@github.com'; } |
+  grep -vx 'hello@creekx.io' | grep -q .; then
   echo "Commits must be authored as hello@creekx.io"; fail=1
 fi
 secrets='-----BEGIN [A-Z ]*PRIVATE KEY-----|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|npm_[A-Za-z0-9]{30,}|xox[abp]-|sk-[A-Za-z0-9]{20,}'
