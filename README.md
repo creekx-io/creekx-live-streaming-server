@@ -134,6 +134,11 @@ Put a real-time player on any page:
 <creekx-player server="https://live.example.com" stream="STREAM_ID" code="WATCH_CODE"></creekx-player>
 ```
 
+Starter projects, each with its own repository:
+
+- [React WebRTC player](https://github.com/creekx-io/example-react-webrtc-player): a component that plays a stream in real time
+- [Create a stream from Python](https://github.com/creekx-io/example-python-create-stream): makes a stream and prints the OBS settings and watch link
+
 Runnable examples are in [`examples/`](examples/): create a stream, issue a private viewing link
 and receive signed webhooks. Full reference: [API docs](https://creekx.io/docs/api/).
 
